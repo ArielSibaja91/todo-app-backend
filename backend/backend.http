@@ -1,0 +1,34 @@
+@backend_HostAddress = https://localhost:7239
+
+GET {{backend_HostAddress}}/api/todoes
+Accept: application/json
+
+###
+
+POST {{backend_HostAddress}}/api/todoes
+Content-Type: application/json
+
+{
+  "title": "forth todo",
+  "isCompleted": false
+}
+
+###
+
+@id=1
+DELETE {{backend_HostAddress}}/api/todoes/{{id}}
+
+###
+@id=1
+GET {{backend_HostAddress}}/api/todoes/{{id}}
+
+###
+
+PUT {{backend_HostAddress}}/api/todoes/{{id}}
+Content-Type: application/json
+
+{
+  //Todo
+}
+
+###
